@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Replaced by the value of `flutter build web --base-href`. GitHub Pages: /cypress-notes-web/ -->
+  <base href="/cypress-notes-web/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Cypress Notes — Timeless, like the cypress.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B7375">
+
+  <!-- iOS: "Add to Home Screen" opens full screen like an app -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cypress Notes">
+  <meta name="application-name" content="Cypress Notes">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Cypress Notes</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #FDFAE7; }
+    #cn-splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #FDFAE7; }
+    #cn-splash img { width: 140px; height: 140px; border-radius: 30px; }
+  </style>
+</head>
+<body>
+  <div id="cn-splash"><img src="icons/Icon-512.png" alt="Cypress Notes"></div>
+  <script>
+    // Offline support: our own service worker (sw.js) caches the app after the first visit.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('cn-splash');
+      if (s) s.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
