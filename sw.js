@@ -1,6 +1,6 @@
 // Cypress Notes service worker: keeps the app usable offline.
 // tool/web_postbuild.py fills in the version and the list of files after `flutter build web`.
-const VERSION = "d895c4a725f29a3e";
+const VERSION = "f2b58b847be8913e";
 const PRECACHE = [
 "./",
 "assets/AssetManifest.bin",
@@ -20,6 +20,8 @@ const PRECACHE = [
 "assets/assets/images/logo.png",
 "assets/fonts/MaterialIcons-Regular.otf",
 "assets/fonts/fallback/Roboto-Regular.ttf",
+"assets/packages/flutter_map/lib/assets/flutter_map_logo.png",
+"assets/packages/flutter_map/lib/assets/fonts/icons/AttributionLayerInfoIcons.ttf",
 "assets/packages/record_web/assets/js/record.worklet.js",
 "assets/shaders/ink_sparkle.frag",
 "assets/shaders/stretch_effect.frag",
