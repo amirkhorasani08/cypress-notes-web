@@ -1,6 +1,7 @@
-// Cypress Notes service worker: keeps the app usable offline.
+// Cypress Notes service worker: keeps the app usable offline and makes sure a new release
+// replaces the old one instead of being stuck behind a cached copy.
 // tool/web_postbuild.py fills in the version and the list of files after `flutter build web`.
-const VERSION = "ea75a0d563db662b";
+const VERSION = "0.6.2+11-0e5935f4b500"; // app version + build + content hash: one cache per release
 const PRECACHE = [
 "./",
 "assets/AssetManifest.bin",
@@ -44,10 +45,27 @@ const PRECACHE = [
 const APP_CACHE = 'cypress-notes-app-' + VERSION;
 const FONT_CACHE = 'cypress-notes-fonts';
 
+// Files that decide which version runs. They are always asked from the network first
+// (revalidated past the HTTP cache, so an unchanged file is a cheap 304) and the copy in this
+// release's cache is used only offline or when the network is too slow.
+const ENTRY = new Set([
+  '', 'index.html', 'version.json', 'sw.js', 'flutter_bootstrap.js', 'flutter.js', 'main.dart.js',
+  'manifest.json', 'assets/AssetManifest.bin', 'assets/AssetManifest.bin.json',
+  'assets/AssetManifest.json', 'assets/FontManifest.json',
+]);
+const NETWORK_WAIT_MS = 6000;
+
+const SCOPE_PATH = new URL(self.registration.scope).pathname;
+
+function relPath(url) {
+  return url.pathname.startsWith(SCOPE_PATH) ? url.pathname.slice(SCOPE_PATH.length) : null;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(APP_CACHE)
       .then((cache) => cache.addAll(PRECACHE.map((p) => new Request(p, { cache: 'reload' }))))
+      // Take over at once; the page decides when it is safe to reload into the new version.
       .then(() => self.skipWaiting())
   );
 });
@@ -61,6 +79,47 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type === 'SKIP_WAITING') self.skipWaiting();
+  // The page asks which worker controls it (a worker from before 0.6.2 never answers).
+  if (data.type === 'GET_VERSION' && event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ version: VERSION });
+  }
+});
+
+/** Network first (no-cache), this release's cached copy when offline or after NETWORK_WAIT_MS. */
+function networkFirst(req, key) {
+  const cached = () => caches.open(APP_CACHE).then((c) => c.match(key, { ignoreSearch: true }));
+  const net = fetch(req.mode === 'navigate'
+    ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+    : new Request(req, { cache: 'no-cache' }));
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const fallback = () => cached().then((hit) => {
+      if (done) return;
+      if (hit) { done = true; resolve(hit); }
+    });
+    const timer = setTimeout(fallback, NETWORK_WAIT_MS);
+    net.then((res) => {
+      clearTimeout(timer);
+      if (done) return;
+      if (res.ok) { done = true; resolve(res); return; }
+      // A server error: the cached copy if there is one, else the error as it is.
+      cached().then((hit) => { if (!done) { done = true; resolve(hit || res); } });
+    }).catch(() => {
+      clearTimeout(timer);
+      cached().then((hit) => {
+        if (done) return;
+        done = true;
+        if (hit) resolve(hit);
+        else if (req.mode === 'navigate') caches.match('./').then((r) => (r ? resolve(r) : reject(new Error('offline'))));
+        else reject(new Error('offline'));
+      });
+    });
+  });
+}
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -81,27 +140,23 @@ self.addEventListener('fetch', (event) => {
 
   // Google sign-in and Drive always go to the network.
   if (url.origin !== self.location.origin) return;
+  const rel = relPath(url);
+  if (rel === null) return;
 
-  // Pages: network first (to pick up new versions), the cached app when offline.
-  if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(APP_CACHE).then((c) => c.put('index.html', copy));
-      return res;
-    }).catch(() => caches.match('index.html', { ignoreSearch: true })
-      .then((r) => r || caches.match('./'))));
+  // version.json is only ever read live (the page adds a cache-busting query).
+  if (rel === 'version.json') return;
+
+  if (req.mode === 'navigate' || ENTRY.has(rel)) {
+    event.respondWith(networkFirst(req, req.mode === 'navigate' || rel === '' ? 'index.html' : rel));
     return;
   }
 
-  // App files: from the cache, else the network (and keep a copy).
-  event.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => {
+  // Other app files (CanvasKit, fonts, images): this release's cache, else the network.
+  event.respondWith(caches.open(APP_CACHE).then((cache) => cache.match(req, { ignoreSearch: true }).then((hit) => {
     if (hit) return hit;
     return fetch(req).then((res) => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(APP_CACHE).then((c) => c.put(req, copy));
-      }
+      if (res.ok) cache.put(req, res.clone());
       return res;
     });
-  }));
+  })));
 });

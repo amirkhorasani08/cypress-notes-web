@@ -31,17 +31,166 @@
 <body>
   <div id="cn-splash"><img src="icons/Icon-512.png" alt="Cypress Notes"></div>
   <script>
-    // Offline support: our own service worker (sw.js) caches the app after the first visit.
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () {});
+    // Updates (with sw.js): a new release is found, installed in the background and applied by
+    // reloading at a safe moment — right away while the app is starting or nothing is being
+    // edited; while a note is open (or a backup runs) only after it closes and is saved.
+    // The Dart side reports its build (cnRunningBuild) and when it is busy (cnBusy).
+    (function () {
+      var BUILD = parseInt('11', 10) || 0;   // filled in by tool/web_postbuild.py
+      var CHECK_EVERY = 10 * 60 * 1000;                // version.json at most every 10 minutes
+      var SW_EVERY = 60 * 1000;
+      var sw = ('serviceWorker' in navigator) ? navigator.serviceWorker : null;
+      var reg = null, regReady = null, hadController = !!(sw && sw.controller);
+      var pending = null, reloading = false, lastCheck = 0, lastSwUpdate = 0, checking = null;
+      var bootStarted = false, firstFrame = false, firstFrameAt = 0;
+
+      function running() {
+        // Before Flutter starts, the build of this page; afterwards the build Dart reports
+        // (a Dart app from before 0.6.2 reports none, so it counts as older than anything).
+        if (window.cnRunningBuild) return window.cnRunningBuild;
+        return firstFrame ? 0 : BUILD;
+      }
+      function busy() { return !!window.cnBusy; }
+      function store(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+      function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+
+      function reloadNow() {
+        if (reloading) return;
+        reloading = true;
+        if (pending) {
+          store('cn-updated', JSON.stringify({ name: pending.name, build: pending.build }));
+          store('cn-tried', pending.build + ':' + Date.now());
+        }
+        location.reload();
+      }
+      function apply() {
+        if (!pending || reloading || busy()) return;
+        // An app from before 0.6.2 cannot say whether a note is open: reload it only in its
+        // first seconds; otherwise the update waits for the next start.
+        if (firstFrame && !window.cnRunningBuild && Date.now() - firstFrameAt > 5000) return;
+        // A short pause lets a note that was just saved finish writing.
+        setTimeout(function () { if (pending && !reloading && !busy()) reloadNow(); }, 700);
+      }
+      window.cnUpdateSafeNow = apply;
+
+      // Once, after the reload into a new version: the version name for «به‌روزرسانی شد».
+      window.cnTakeUpdated = function () {
+        var raw = read('cn-updated');
+        store('cn-updated', null);
+        if (!raw) return null;
+        try {
+          var u = JSON.parse(raw);
+          return running() >= u.build ? String(u.name) : null;
+        } catch (e) { return null; }
+      };
+
+      function waitForWorker() {
+        // Ask the server for a new sw.js and wait (at most 30 s) until it has taken over.
+        return (regReady || Promise.resolve(null)).then(function (r) {
+          if (!r) return;
+          lastSwUpdate = Date.now();
+          return r.update().catch(function () {}).then(function () {
+            var w = r.installing || r.waiting;
+            if (!w) return;
+            if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' });
+            return new Promise(function (done) {
+              var t = setTimeout(done, 30000);
+              function st() {
+                if (w.state === 'activated' || w.state === 'redundant') { clearTimeout(t); done(); }
+                else if (w.state === 'installed') w.postMessage({ type: 'SKIP_WAITING' });
+              }
+              w.addEventListener('statechange', st);
+              st();
+            });
+          });
+        });
+      }
+
+      function check(force) {
+        if (checking) return checking;
+        if (!force && Date.now() - lastCheck < CHECK_EVERY) return Promise.resolve('skipped');
+        lastCheck = Date.now();
+        checking = fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+          .then(function (v) {
+            var b = parseInt(v.build_number, 10) || 0;
+            if (b <= running()) return 'current';
+            // Already reloaded for this build in the last 10 minutes and still old (the CDN
+            // may lag a little): do not reload in a loop.
+            var tried = (read('cn-tried') || '').split(':');
+            if (+tried[0] === b && Date.now() - (+tried[1] || 0) < CHECK_EVERY) return 'failed';
+            pending = { build: b, name: String(v.version || '') };
+            return waitForWorker().then(function () { apply(); return 'updating'; });
+          })
+          .catch(function () { return 'failed'; })
+          .then(function (r) { checking = null; return r; });
+        return checking;
+      }
+      // For «بررسی به‌روزرسانی» in Settings: 'current', 'updating' or 'failed'.
+      window.cnCheckUpdate = function (force) { return check(force !== false); };
+
+      function boot() {
+        if (bootStarted) return;
+        bootStarted = true;
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+
+      if (sw) {
+        regReady = sw.register('sw.js', { updateViaCache: 'none' })
+          .then(function (r) { reg = r; lastSwUpdate = Date.now(); r.update().catch(function () {}); return r; })
+          .catch(function () { return null; });
+        sw.addEventListener('controllerchange', function () {
+          if (!hadController) { hadController = true; return; } // first install: nothing to replace
+          check(true);
+        });
+      }
+
+      // Which worker controls this page? A worker from before 0.6.2 never answers; it serves
+      // the old app's files, so wait for the new worker to take over and reload before
+      // starting the app (only on the first visit after the update; at most a few seconds).
+      function startApp() {
+        if (!sw || !sw.controller || !window.MessageChannel) { boot(); check(true); return; }
+        var ch = new MessageChannel(), answered = false;
+        ch.port1.onmessage = function () { answered = true; store('cn-oldsw-reload', null); boot(); check(true); };
+        try { sw.controller.postMessage({ type: 'GET_VERSION' }, [ch.port2]); } catch (e) {}
+        setTimeout(function () {
+          if (answered) return;
+          if (read('cn-oldsw-reload')) { boot(); check(true); return; } // tried once already
+          var gaveUp = setTimeout(function () { boot(); check(true); }, 15000);
+          sw.addEventListener('controllerchange', function () {
+            clearTimeout(gaveUp);
+            if (bootStarted) return;
+            store('cn-oldsw-reload', '1');
+            location.reload();
+          });
+          regReady.then(function (r) { if (!r) { clearTimeout(gaveUp); boot(); check(true); } });
+        }, 500);
+      }
+      startApp();
+
+      window.addEventListener('flutter-first-frame', function () {
+        firstFrame = true;
+        firstFrameAt = Date.now();
+        var s = document.getElementById('cn-splash');
+        if (s) s.remove();
+        // A Dart app that reports no build is older than this page: check now.
+        if (!window.cnRunningBuild) check(true);
       });
-    }
-    window.addEventListener('flutter-first-frame', function () {
-      var s = document.getElementById('cn-splash');
-      if (s) s.remove();
-    });
+
+      function onVisible() {
+        if (document.visibilityState !== 'visible') return;
+        if (reg && Date.now() - lastSwUpdate > SW_EVERY) { lastSwUpdate = Date.now(); reg.update().catch(function () {}); }
+        check(false);
+        apply();
+      }
+      document.addEventListener('visibilitychange', onVisible);
+      window.addEventListener('focus', onVisible);
+      window.addEventListener('online', function () { check(true); });
+      setInterval(function () { if (document.visibilityState === 'visible') check(false); }, CHECK_EVERY);
+    })();
   </script>
-  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
