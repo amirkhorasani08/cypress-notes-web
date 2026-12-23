@@ -1,0 +1,41 @@
+name: Publish release
+
+# Lives only on the `downloads` branch. Every folder named v<version>/ holds
+# the prebuilt files and NOTES.md for one release. Pushing this branch creates
+# the missing releases (tag on main, the published web app) and uploads the files.
+on:
+  push:
+    branches: [downloads]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: downloads
+      - name: Create releases and upload files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for dir in v*/; do
+            tag="${dir%/}"
+            files=$(ls "$dir"*.apk "$dir"*.exe "$dir"*.zip 2>/dev/null || true)
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag exists; refreshing files and notes"
+              gh release edit "$tag" --notes-file "$dir/NOTES.md"
+              [ -n "$files" ] && gh release upload "$tag" $files --clobber
+            else
+              echo "Creating release $tag"
+              gh release create "$tag" $files \
+                --target main \
+                --title "Cypress Notes ${tag#v}" \
+                --notes-file "$dir/NOTES.md" \
+                --latest
+            fi
+          done
