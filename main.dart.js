@@ -9757,7 +9757,7 @@ akg(){var s=0,r=A.k(t.H),q,p,o,n,m,l,k
 var $async$akg=A.f(function(a,b){if(a===1)return A.h(b,r)
 for(;;)switch(s){case 0:if($.a9==null)A.bne()
 $.a9.toString
-v.G.cnRunningBuild=16
+v.G.cnRunningBuild=17
 s=2
 return A.c($.q8().kw(),$async$akg)
 case 2:s=3
@@ -11335,7 +11335,7 @@ case 14:case 12:a1.length===f||(0,A.v)(a1),++c
 s=11
 break
 case 13:s=15
-return A.c(n.u4("manifest.json",B.b1.bQ(A.bnL(A.aa(["app","Cypress Notes","kind","cypress-notes-transfer-backup","formatVersion",1,"appVersion","0.7.4","createdAt",a0.fL().fb(),"notebooks",J.b5(a2),"notes",J.b5(a3),"files",J.b5(m),"missingFiles",J.b5(a4)-J.b5(m)],h,g),null,"  "))),$async$lu)
+return A.c(n.u4("manifest.json",B.b1.bQ(A.bnL(A.aa(["app","Cypress Notes","kind","cypress-notes-transfer-backup","formatVersion",1,"appVersion","0.7.5","createdAt",a0.fL().fb(),"notebooks",J.b5(a2),"notes",J.b5(a3),"files",J.b5(m),"missingFiles",J.b5(a4)-J.b5(m)],h,g),null,"  "))),$async$lu)
 case 15:s=16
 return A.c(n.ac(),$async$lu)
 case 16:s=17
@@ -64765,8 +64765,7 @@ case 17:if(!(g<m.length)){s=19
 break}a4=m[g]
 s=20
 return A.c(p.vK(a4.b,a4.a,a8),$async$y_)
-case 20:if(!b1){s=1
-break}if(p.c==null){s=1
+case 20:if(p.c==null){s=1
 break}case 18:m.length===o||(0,A.v)(m),++g
 s=17
 break
@@ -64828,7 +64827,7 @@ if(l!=null)A.b9(l,!1).cs(null)
 case 3:return A.i(null,r)}})
 return A.j($async$Ef,r)},
 aFU(a,b){var s=null
-return new A.aS(B.o0,A.h9(s,A.fn(B.bC,A.b([b,A.Ks(s,A.es(!1,B.N,!0,s,A.fP(!1,s,!0,B.apY,B.cA,!0,s,s,s,s,s,s,s,s,s,new A.b05(this,a),s,s,s,s,s,s,s),B.p,B.R,0,s,s,B.cA,s,s,B.bg),6,s,6,s)],t.p),B.A,B.bh),B.ai,!1,s,s,s,s,s,s,s,new A.b06(this,a),s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,!1,B.bn),s)},
+return new A.aS(B.o0,A.h9(s,A.fn(B.bC,A.b([b,A.Ks(s,A.es(!1,B.N,!0,s,A.fP(!1,s,!0,B.apX,B.cA,!0,s,s,s,s,s,s,s,s,s,new A.b05(this,a),s,s,s,s,s,s,s),B.p,B.R,0,s,s,B.cA,s,s,B.bg),6,s,6,s)],t.p),B.A,B.bh),B.ai,!1,s,s,s,s,s,s,s,new A.b06(this,a),s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,!1,B.bn),s)},
 av6(a){var s,r,q,p,o,n,m,l,k,j=this,i=null,h=j.e,g=h[a],f=g.a,e=f.b
 if(e==="text"){e={}
 h=h.length
@@ -65505,7 +65504,7 @@ p.push(A.im(!1,k,k,k,!0,k,k,k,!0,k,B.WN,k,k,k,k,new A.b4Z(a),!1,k,k,k,k,A.X(j.gp
 q=A.X(j.gkj(),k,k,k,k,k,k,k,k)
 p.push(A.im(!1,k,k,k,!0,k,k,k,!0,k,B.Xu,k,k,k,k,new A.b5_(a),!1,k,k,k,k,A.X(j.gpy(),k,k,k,k,k,k,k,k),k,q,k,k,k,k))
 p.push(B.i2)
-p.push(B.apW)
+p.push(B.apY)
 return A.lW(r,k,A.ayx(p,B.uy,B.aj,!1),k,k)}}
 A.b51.prototype={
 $1(a){var s=this.a
@@ -65616,7 +65615,7 @@ o.toString
 s=A.c8(B.df,this.ga4r(),p)
 r=B.e.cK(A.bM(a,p,t.l).w.a.gfs()*0.62,120,360)
 q=t.Y
-return A.lW(p,B.de,A.hX(!0,new A.cU(s,!1,A.fz(A.rY(A.ce(A.b([A.a4g(A.kr(A.c2(r*0.18),A.ZZ("assets/images/logo.png",r)),new A.aH(s,new A.ay(0.92,1,q),q.i("aH<aA.T>"))),B.Mn,B.aAi,B.ds,new A.aS(B.Va,A.X(o.gmQ(),p,p,p,p,p,A.ap_(a,B.a_,p,30),B.aN,p),p)],t.p),B.J,B.v,B.ad),p,B.aj),p,p),p),B.aa,!0),p,p)}}
+return A.lW(p,B.de,A.hX(!0,new A.cU(s,!1,A.fz(A.rY(A.ce(A.b([A.a4g(A.kr(A.c2(r*0.18),A.ZZ("assets/images/logo.png",r)),new A.aH(s,new A.ay(0.92,1,q),q.i("aH<aA.T>"))),B.Mn,B.aAh,B.ds,new A.aS(B.Va,A.X(o.gmQ(),p,p,p,p,p,A.ap_(a,B.a_,p,30),B.aN,p),p)],t.p),B.J,B.v,B.ad),p,B.aj),p,p),p),B.aa,!0),p,p)}}
 A.b5v.prototype={
 $3(a,b,c){return this.a.a?B.vb:B.pi},
 $C:"$3",
@@ -68299,7 +68298,7 @@ $0(){return this.a.w=!1},
 $S:0}
 A.aWb.prototype={
 $1(a){var s=null,r=A.b([A.e5(A.X(a,s,s,s,s,s,B.azr,s,s),1)],t.p)
-if(this.a.w)r.push(B.apX)
+if(this.a.w)r.push(B.apW)
 return A.dq(r,B.aT,B.v,B.X,0)},
 $S:657}
 A.vA.prototype={
@@ -69622,7 +69621,7 @@ break
 case 1:s=l.gti()
 break
 case 2:s=n.f
-if(s==null)s="0.7.4"
+if(s==null)s="0.7.5"
 s=l.tl(A.fj(a).gcC()==="fa"?A.zh(s):s)
 break
 case 3:s=n.e.gb3F()
@@ -69648,7 +69647,7 @@ $0(){return this.a.d=B.rj},
 $S:0}
 A.b7R.prototype={
 $0(){var s,r=this.a
-r.f="0.7.4"
+r.f="0.7.5"
 switch(this.b){case"current":s=B.aFH
 break
 case"updating":s=B.rl
@@ -147785,15 +147784,15 @@ B.apT=new A.a2y(1,"end")
 B.Hh=new A.aE6(0,"max")
 B.Hi=new A.a2A(0,"nearestOverlay")
 B.apU=new A.a2A(1,"rootOverlay")
-B.ayo=new A.x(!0,B.dd,null,"VazirmatnStd",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAh=new A.m5("Cypress Notes 0.7.4",null,B.ayo,B.aN,B.j,null,null,null,null,null,null)
-B.apW=new A.aS(B.uB,B.aAh,null)
 B.UF=new A.cZ(8,4,0,0)
 B.Rl=new A.o4(1.6,null,null,null,null,null,null,null)
 B.aug=new A.d9(14,14,B.Rl,null)
-B.apX=new A.aS(B.UF,B.aug,null)
+B.apW=new A.aS(B.UF,B.aug,null)
 B.Xc=new A.bO(B.oI,16,B.k,null,null,null)
-B.apY=new A.aS(B.uC,B.Xc,null)
+B.apX=new A.aS(B.uC,B.Xc,null)
+B.ayo=new A.x(!0,B.dd,null,"VazirmatnStd",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.aAi=new A.m5("Cypress Notes 0.7.5",null,B.ayo,B.aN,B.j,null,null,null,null,null,null)
+B.apY=new A.aS(B.uB,B.aAi,null)
 B.UU=new A.ah(14,0,14,0)
 B.tp=new A.o4(2,null,null,B.k,null,null,null,null)
 B.auf=new A.d9(18,18,B.tp,null)
@@ -148642,7 +148641,7 @@ B.aAf=new A.fo(B.axN,B.awD,B.axO,B.ayh,B.awh,B.awq,B.awX,B.ayb,B.axb,B.ayF,B.avI
 B.aye=new A.x(!0,B.I,null,"VazirmatnStd",null,null,24,B.fp,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aAg=new A.m5("Cypress Notes",null,B.aye,null,B.j,null,null,null,null,null,null)
 B.azR=new A.x(!0,B.I,null,"VazirmatnStd",null,null,26,B.fp,null,0.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAi=new A.m5("Cypress Notes",null,B.azR,null,B.j,null,null,null,null,null,null)
+B.aAh=new A.m5("Cypress Notes",null,B.azR,null,B.j,null,null,null,null,null,null)
 B.ax0=new A.x(!0,B.I,null,"VazirmatnStd",null,null,20,B.fp,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aAj=new A.m5("Cypress Notes",null,B.ax0,null,B.j,null,null,null,null,null,null)
 B.aAk=new A.m5("Cypress Notes",null,null,null,null,null,null,null,null,null,null)
