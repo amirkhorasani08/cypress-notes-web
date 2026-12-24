@@ -1,0 +1,4 @@
+fa3d6cf0c74691ef039e19e5d72bf71b86b13f76bfaa4497f1484deacefb39e1  CypressNotes-0.7.2.apk
+85d74400d9ea896217cc211f06a456b4047b76fe46468e4c3bdcbffd2ddff437  CypressNotes-Setup-0.7.2.exe
+91563d74208c73c62d4f93074bb4922864466ed7b33b103987f427afa33acc08  CypressNotes-0.7.2-web.zip
+0cc0658edf5d3fa0a1008efc9d3c06b61c9f8bc7da12e8f0a80e9fbbce4c31c0  CypressNotes-0.7.2-windows.zip
