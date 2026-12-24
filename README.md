@@ -17,7 +17,7 @@ Latest version: **0.7.0** — [all releases](https://github.com/amirkhorasani08/
 
 - Android: allow installing from unknown sources if asked. Signed with the same key as earlier builds, so it updates in place.
 - iPhone: open the web app in Safari, tap Share, then Add to Home Screen.
-- From 0.7.0 on, the Android and Windows apps tell you when a new version is out, and the web app updates itself. Install 0.7.0 by hand once.
+- From 0.6.2 on, the Android and Windows apps tell you when a new version is out, and the web app updates itself. Install 0.6.2 by hand once.
 
 <div dir="rtl">
 
