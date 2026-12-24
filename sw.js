@@ -1,7 +1,7 @@
 // Cypress Notes service worker: keeps the app usable offline and makes sure a new release
 // replaces the old one instead of being stuck behind a cached copy.
 // tool/web_postbuild.py fills in the version and the list of files after `flutter build web`.
-const VERSION = "0.6.2+11-0e5935f4b500"; // app version + build + content hash: one cache per release
+const VERSION = "0.7.0+12-28043dd91290"; // app version + build + content hash: one cache per release
 const PRECACHE = [
 "./",
 "assets/AssetManifest.bin",
