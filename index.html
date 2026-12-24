@@ -36,7 +36,7 @@
     // edited; while a note is open (or a backup runs) only after it closes and is saved.
     // The Dart side reports its build (cnRunningBuild) and when it is busy (cnBusy).
     (function () {
-      var BUILD = parseInt('19', 10) || 0;   // filled in by tool/web_postbuild.py
+      var BUILD = parseInt('20', 10) || 0;   // filled in by tool/web_postbuild.py
       var CHECK_EVERY = 10 * 60 * 1000;                // version.json at most every 10 minutes
       var SW_EVERY = 60 * 1000;
       var sw = ('serviceWorker' in navigator) ? navigator.serviceWorker : null;
@@ -129,9 +129,40 @@
       // For «بررسی به‌روزرسانی» in Settings: 'current', 'updating' or 'failed'.
       window.cnCheckUpdate = function (force) { return check(force !== false); };
 
+      // Telegram Mini App: opened inside Telegram, load Telegram's script before the app starts
+      // (it reads the launch data from the address before Flutter changes it; after a reload
+      // it finds it again in sessionStorage). Outside Telegram nothing extra is loaded.
+      var inTelegram = /tgWebAppData=/.test(location.hash) ||
+        (function () { try { return !!sessionStorage.getItem('__telegram__initParams'); } catch (e) { return false; } })();
+      var tgReady = !inTelegram ? Promise.resolve() : new Promise(function (done) {
+        var t = document.createElement('script');
+        t.src = 'https://telegram.org/js/telegram-web-app.js';
+        t.onload = function () {
+          try {
+            var a = window.Telegram && Telegram.WebApp;
+            if (a) {
+              a.ready();
+              a.expand();
+              // Swiping down on a drawing or a long note must not close the app.
+              if (a.disableVerticalSwipes) a.disableVerticalSwipes();
+              if (a.setHeaderColor) a.setHeaderColor('#FDFAE7');
+              if (a.setBackgroundColor) a.setBackgroundColor('#FDFAE7');
+              if (a.setBottomBarColor) a.setBottomBarColor('#FDFAE7');
+            }
+          } catch (e) {}
+          done();
+        };
+        t.onerror = function () { done(); };
+        setTimeout(done, 8000);
+        document.head.appendChild(t);
+      });
+
       function boot() {
         if (bootStarted) return;
         bootStarted = true;
+        tgReady.then(bootNow);
+      }
+      function bootNow() {
         var s = document.createElement('script');
         s.src = 'flutter_bootstrap.js';
         s.async = true;
