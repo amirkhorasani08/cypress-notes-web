@@ -6,14 +6,14 @@ This repository serves the Cypress Notes web app: https://amirkhorasani08.github
 
 ## Downloads / دانلود
 
-Latest version: **0.7.0** — [all releases](https://github.com/amirkhorasani08/cypress-notes-web/releases)
+Latest version: **0.7.1** — [all releases](https://github.com/amirkhorasani08/cypress-notes-web/releases)
 
 | Platform | File |
 |---|---|
-| Android | [CypressNotes-0.7.0.apk](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-0.7.0.apk) |
-| Windows (installer) | [CypressNotes-Setup-0.7.0.exe](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-Setup-0.7.0.exe) |
-| Windows (portable) | [CypressNotes-0.7.0-windows.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-0.7.0-windows.zip) |
-| Web / iPhone | [Open the web app](https://amirkhorasani08.github.io/cypress-notes-web/) · [CypressNotes-0.7.0-web.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-0.7.0-web.zip) |
+| Android | [CypressNotes-0.7.1.apk](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.1/CypressNotes-0.7.1.apk) |
+| Windows (installer) | [CypressNotes-Setup-0.7.1.exe](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.1/CypressNotes-Setup-0.7.1.exe) |
+| Windows (portable) | [CypressNotes-0.7.1-windows.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.1/CypressNotes-0.7.1-windows.zip) |
+| Web / iPhone | [Open the web app](https://amirkhorasani08.github.io/cypress-notes-web/) · [CypressNotes-0.7.1-web.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.1/CypressNotes-0.7.1-web.zip) |
 
 - Android: allow installing from unknown sources if asked. Signed with the same key as earlier builds, so it updates in place.
 - iPhone: open the web app in Safari, tap Share, then Add to Home Screen.
