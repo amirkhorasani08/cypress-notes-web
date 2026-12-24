@@ -6,18 +6,18 @@ This repository serves the Cypress Notes web app: https://amirkhorasani08.github
 
 ## Downloads / دانلود
 
-Latest version: **0.6.2** — [all releases](https://github.com/amirkhorasani08/cypress-notes-web/releases)
+Latest version: **0.7.0** — [all releases](https://github.com/amirkhorasani08/cypress-notes-web/releases)
 
 | Platform | File |
 |---|---|
-| Android | [CypressNotes-0.6.2.apk](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.6.2/CypressNotes-0.6.2.apk) |
-| Windows (installer) | [CypressNotes-Setup-0.6.2.exe](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.6.2/CypressNotes-Setup-0.6.2.exe) |
-| Windows (portable) | [CypressNotes-0.6.2-windows.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.6.2/CypressNotes-0.6.2-windows.zip) |
-| Web / iPhone | [Open the web app](https://amirkhorasani08.github.io/cypress-notes-web/) · [CypressNotes-0.6.2-web.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.6.2/CypressNotes-0.6.2-web.zip) |
+| Android | [CypressNotes-0.7.0.apk](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-0.7.0.apk) |
+| Windows (installer) | [CypressNotes-Setup-0.7.0.exe](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-Setup-0.7.0.exe) |
+| Windows (portable) | [CypressNotes-0.7.0-windows.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-0.7.0-windows.zip) |
+| Web / iPhone | [Open the web app](https://amirkhorasani08.github.io/cypress-notes-web/) · [CypressNotes-0.7.0-web.zip](https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.7.0/CypressNotes-0.7.0-web.zip) |
 
 - Android: allow installing from unknown sources if asked. Signed with the same key as earlier builds, so it updates in place.
 - iPhone: open the web app in Safari, tap Share, then Add to Home Screen.
-- From 0.6.2 on, the Android and Windows apps tell you when a new version is out, and the web app updates itself. Install 0.6.2 by hand once.
+- From 0.7.0 on, the Android and Windows apps tell you when a new version is out, and the web app updates itself. Install 0.7.0 by hand once.
 
 <div dir="rtl">
 
