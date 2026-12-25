@@ -1,0 +1,26 @@
+name: Update web root
+on:
+  push:
+    branches: [downloads]
+    paths: ['web-update.txt']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          curl -L -o /tmp/web.zip https://github.com/amirkhorasani08/cypress-notes-web/releases/download/v0.8.4/CypressNotes-0.8.4-web.zip
+          mkdir -p /tmp/web
+          unzip -o /tmp/web.zip -d /tmp/web
+          src=$(dirname "$(find /tmp/web -name version.json | head -n 1)")
+          ls "$src"
+          for f in version.json main.dart.js index.html sw.js flutter_bootstrap.js flutter.js manifest.json; do cp "$src/$f" "./$f"; done
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add version.json main.dart.js index.html sw.js flutter_bootstrap.js flutter.js manifest.json
+          git diff --cached --quiet || git commit -m "Update web root to 0.8.4"
+          git push origin main
