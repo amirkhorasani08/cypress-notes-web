@@ -36,7 +36,7 @@
     // edited; while a note is open (or a backup runs) only after it closes and is saved.
     // The Dart side reports its build (cnRunningBuild) and when it is busy (cnBusy).
     (function () {
-      var BUILD = parseInt('25', 10) || 0;   // filled in by tool/web_postbuild.py
+      var BUILD = parseInt('26', 10) || 0;   // filled in by tool/web_postbuild.py
       var CHECK_EVERY = 10 * 60 * 1000;                // version.json at most every 10 minutes
       var SW_EVERY = 60 * 1000;
       var sw = ('serviceWorker' in navigator) ? navigator.serviceWorker : null;
