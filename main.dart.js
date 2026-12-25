@@ -9754,7 +9754,7 @@ akw(){var s=0,r=A.k(t.H),q,p,o,n,m,l,k
 var $async$akw=A.f(function(a,b){if(a===1)return A.h(b,r)
 for(;;)switch(s){case 0:if($.a9==null)A.bnV()
 $.a9.toString
-v.G.cnRunningBuild=23
+v.G.cnRunningBuild=24
 s=2
 return A.c($.qa().kI(),$async$akw)
 case 2:s=3
@@ -11381,7 +11381,7 @@ case 14:case 12:a1.length===f||(0,A.v)(a1),++c
 s=11
 break
 case 13:s=15
-return A.c(n.uo("manifest.json",B.b2.bQ(A.bor(A.aa(["app","Cypress Notes","kind","cypress-notes-transfer-backup","formatVersion",1,"appVersion","0.8.1","createdAt",a0.fQ().ff(),"notebooks",J.b6(a2),"notes",J.b6(a3),"files",J.b6(m),"missingFiles",J.b6(a4)-J.b6(m)],h,g),null,"  "))),$async$lu)
+return A.c(n.uo("manifest.json",B.b2.bQ(A.bor(A.aa(["app","Cypress Notes","kind","cypress-notes-transfer-backup","formatVersion",1,"appVersion","0.8.2","createdAt",a0.fQ().ff(),"notebooks",J.b6(a2),"notes",J.b6(a3),"files",J.b6(m),"missingFiles",J.b6(a4)-J.b6(m)],h,g),null,"  "))),$async$lu)
 case 15:s=16
 return A.c(n.ac(),$async$lu)
 case 16:s=17
@@ -63643,14 +63643,14 @@ r=A.ks(A.c4(8),A.a_6("assets/images/logo.png",j))
 q=t.p
 p=A.b([],q)
 o=k.d
-if(o.x)p.push(B.aqk)
+if(o.x)p.push(B.aqj)
 else{n=s.glQ()?i.gpb():i.gn7()
 m=o.c.a
 l=o.e?1:0
 p.push(A.dV(j,j,j,new A.V0(B.aS,8,m+l>0,A.e6(s.glQ()?B.Wu:B.vA,j,j,j),j),j,j,j,k.gaFb(),j,j,j,n,j))}p.push(A.dV(j,j,j,B.vF,j,j,j,new A.aYt(a),j,j,j,i.goF(),j))
 p.push(A.dV(j,j,j,B.Xi,j,j,j,new A.aYu(a),j,j,j,i.gn_(),j))
 p.push(A.blW(j,j,new A.aYv(s,i),new A.aYw(s,a),j,j,t.N))
-r=A.nU(p,j,new A.aN(B.fn,r,j),B.aAF,j)
+r=A.nU(p,j,new A.aN(B.fn,r,j),B.aAE,j)
 p=k.e
 q=A.b([],q)
 if(o.y!=null)q.push(A.cM(j,A.W(i.gpc(),j,j,j,j,j,B.Nj,j,j),B.p,B.Sy,j,j,j,j,j,B.dQ,j,j,1/0))
@@ -64052,7 +64052,7 @@ q=A.W(k.qP("Cypress Notes"),l,l,l,l,l,A.bcZ(a,B.c9,1.8,15),B.aN,l)
 p=A.mS(B.J,l,new A.cJ(A.c4(16),B.u),l)
 o=m.d
 n=o?l:m.gaBd()
-o=o?B.auG:B.aAG
+o=o?B.auG:B.aAF
 p=A.eH(A.aum(o,A.W(k.gn7(),l,l,l,l,l,B.Ng,l,l),n,p),54,1/0)
 o=m.d?l:m.gaxB()
 o=A.b([B.ME,s,B.hd,B.aAB,r,B.auE,q,B.ME,p,B.e7,A.h_(A.W(k.gq5(),l,l,l,l,l,B.Ni,B.aN,l),o,l)],t.p)
@@ -65684,7 +65684,7 @@ p.push(A.hV(!1,k,k,k,!0,k,k,k,!0,k,B.X0,k,k,k,k,new A.b5u(a),!1,k,k,k,k,A.W(j.gp
 q=A.W(j.gkt(),k,k,k,k,k,k,k,k)
 p.push(A.hV(!1,k,k,k,!0,k,k,k,!0,k,B.XL,k,k,k,k,new A.b5v(a),!1,k,k,k,k,A.W(j.gpS(),k,k,k,k,k,k,k,k),k,q,k,k,k,k))
 p.push(B.i6)
-p.push(B.aqj)
+p.push(B.aqk)
 return A.lW(r,k,A.ayJ(p,B.uK,B.aj,!1),k,k)}}
 A.b5x.prototype={
 $1(a){var s=this.a
@@ -66056,8 +66056,8 @@ for(;;)switch(s){case 0:s=3
 return A.c(A.hg(),$async$oQ)
 case 3:m=b.a
 p.a=A.bM(m.h(0,"google_web_email"))
-o=A.bM(m.h(0,"google_web_token"))
-n=A.em(m.h(0,"google_web_expiry"))
+o=A.bM(m.h(0,"google_web_token_v2"))
+n=A.em(m.h(0,"google_web_expiry_v2"))
 p.d=p.a!=null||o!=null
 if(B.d.bv(u.g).length===0){q=null
 s=1
@@ -66117,9 +66117,9 @@ s=10
 return A.c(A.hg(),$async$jT)
 case 10:g=d
 s=11
-return A.c(g.km("String","google_web_token",h),$async$jT)
+return A.c(g.km("String","google_web_token_v2",h),$async$jT)
 case 11:s=12
-return A.c(g.km("Int","google_web_expiry",n.c.a),$async$jT)
+return A.c(g.km("Int","google_web_expiry_v2",n.c.a),$async$jT)
 case 12:k=n.a
 s=k!=null?13:14
 break
@@ -66182,9 +66182,9 @@ s=9
 return A.c(A.hg(),$async$lB)
 case 9:g=d
 s=10
-return A.c(g.km("String","google_web_token",h),$async$lB)
+return A.c(g.km("String","google_web_token_v2",h),$async$lB)
 case 10:s=11
-return A.c(g.km("Int","google_web_expiry",n.c.a),$async$lB)
+return A.c(g.km("Int","google_web_expiry_v2",n.c.a),$async$lB)
 case 11:k=A.bkk(v.G.google.accounts.oauth2,l,A.b([u.p],t.s))
 n.x=k
 q=k?n.Kf():null
@@ -66226,9 +66226,9 @@ case 7:case 3:s=9
 return A.c(A.hg(),$async$fT)
 case 9:l=b
 s=10
-return A.c(l.F(0,"google_web_token"),$async$fT)
+return A.c(l.F(0,"google_web_token_v2"),$async$fT)
 case 10:s=11
-return A.c(l.F(0,"google_web_expiry"),$async$fT)
+return A.c(l.F(0,"google_web_expiry_v2"),$async$fT)
 case 11:s=12
 return A.c(l.F(0,"google_web_email"),$async$fT)
 case 12:s=13
@@ -69994,7 +69994,7 @@ break
 case 1:s=l.gtD()
 break
 case 2:s=n.f
-if(s==null)s="0.8.1"
+if(s==null)s="0.8.2"
 s=l.tG(A.fD(a).gcI()==="fa"?A.zj(s):s)
 break
 case 3:s=n.e.gb4p()
@@ -70020,7 +70020,7 @@ $0(){return this.a.d=B.rp},
 $S:0}
 A.b8m.prototype={
 $0(){var s,r=this.a
-r.f="0.8.1"
+r.f="0.8.2"
 switch(this.b){case"current":s=B.aG2
 break
 case"updating":s=B.rr
@@ -148822,13 +148822,13 @@ B.auC=new A.d9(14,14,B.Rz,null)
 B.aqh=new A.aN(B.UR,B.auC,null)
 B.Xr=new A.bI(B.oN,16,B.j,null,null,null)
 B.aqi=new A.aN(B.uO,B.Xr,null)
-B.ayJ=new A.x(!0,B.dh,null,"VazirmatnStd",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAE=new A.m5("Cypress Notes 0.8.1",null,B.ayJ,B.aN,B.k,null,null,null,null,null,null)
-B.aqj=new A.aN(B.uN,B.aAE,null)
 B.V5=new A.ah(14,0,14,0)
 B.tw=new A.o4(2,null,null,B.j,null,null,null,null)
 B.auB=new A.d9(18,18,B.tw,null)
-B.aqk=new A.aN(B.V5,B.auB,null)
+B.aqj=new A.aN(B.V5,B.auB,null)
+B.ayJ=new A.x(!0,B.dh,null,"VazirmatnStd",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.aAG=new A.m5("Cypress Notes 0.8.2",null,B.ayJ,B.aN,B.k,null,null,null,null,null,null)
+B.aqk=new A.aN(B.uN,B.aAG,null)
 B.aql=new A.oV("favorites",t.kK)
 B.aqm=new A.oV("notebooks",t.kK)
 B.aqn=new A.oV("notes",t.kK)
@@ -149678,9 +149678,9 @@ B.aAb=new A.x(!0,B.J,null,"VazirmatnStd",null,null,26,B.fw,null,0.5,null,null,nu
 B.aAC=new A.m5("Cypress Notes",null,B.aAb,null,B.k,null,null,null,null,null,null)
 B.axm=new A.x(!0,B.J,null,"VazirmatnStd",null,null,20,B.fw,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aAD=new A.m5("Cypress Notes",null,B.axm,null,B.k,null,null,null,null,null,null)
-B.aAF=new A.m5("Cypress Notes",null,null,null,null,null,null,null,null,null,null)
+B.aAE=new A.m5("Cypress Notes",null,null,null,null,null,null,null,null,null,null)
 B.awG=new A.x(!0,null,null,null,null,null,20,B.fw,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAG=new A.m5("G",null,B.awG,null,null,null,null,null,null,null,null)
+B.aAF=new A.m5("G",null,B.awG,null,null,null,null,null,null,null,null)
 B.aGQ=new A.aPo(0,"system")
 B.apF=new A.n(0.056,0.024)
 B.aq1=new A.n(0.108,0.3085)
