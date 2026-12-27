@@ -1,0 +1,9 @@
+{
+"name": "cypress-admin",
+"main": "worker-full.js",
+"compatibility_date": "2024-11-01",
+"workers_dev": true,
+"kv_namespaces": [
+{ "binding": "ADMIN_KV", "id": "ff84c755b5514741bd91efac77e5fc60" }
+]
+}
