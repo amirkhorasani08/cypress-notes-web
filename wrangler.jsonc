@@ -1,3 +1,4 @@
+// cypress-admin deploy
 {
   "name": "cypress-admin",
   "main": "worker-full.js",
