@@ -1,3 +1,4 @@
+// redeploy cypress-admin 2026-12-28
 {
   "name": "cypress-admin",
   "main": "worker-full.js",
